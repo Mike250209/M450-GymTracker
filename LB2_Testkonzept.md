@@ -127,7 +127,7 @@ nachvollziehbare und vorhersehbare Reaktion im Zusammenspiel mit der DB.
 
 **Gesamtergebnis der Durchführung vom 17.11.2026:** 15 Integrationstests ausgeführt,
 15 bestanden, 0 fehlgeschlagen → alle Testfälle **Mängelklasse 0 (mängelfrei)**.
-Automatisierter Lauf: `mvn test` → `Tests run: 50, Failures: 0, Errors: 0` (35 Unit-
+Automatisierter Lauf: `mvn test` → `Tests run: 51, Failures: 0, Errors: 0` (36 Unit-
 Tests aus LB1 + 15 Integrationstests aus LB2), `BUILD SUCCESS`.
 
 ---
@@ -202,15 +202,10 @@ die Applikation für Single-User ausgelegt ist. Performance/Last wird nicht gete
 **Testprotokoll (Konsolenausgabe `mvn test`):**
 
 ```text
-[INFO] Running ch.m450.gymtracker.integration.CrudIntegrationTest
-  [OK] T-101 CREATE: startWorkout speichert ein Workout dauerhaft in der DB
-  [OK] T-102 READ:   totalVolume liest mehrere Saetze korrekt aus der DB zusammen
-  [OK] T-103 UPDATE: addSet fuegt einen Satz hinzu, der nach Reload persistiert ist
-  [OK] T-104 DELETE: deleteWorkout entfernt das Workout samt seiner Saetze (Cascade)
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.77 s
-[INFO] Running ch.m450.gymtracker.integration.TransactionRollbackIntegrationTest
-  [OK] T-105 ATOMICITY: Fehler in der Transaktion rollt alle Schreibvorgaenge zurueck
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.09 s
+[INFO] Running Schwerpunkt 1 – CRUD / Transaktionen (Integration)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.93 s -- in Schwerpunkt 1 – CRUD / Transaktionen (Integration)
+[INFO] Running Schwerpunkt 1 – Transaktion Atomicity (Integration)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.140 s -- in Schwerpunkt 1 – Transaktion Atomicity (Integration)
 ```
 
 ### 5.2 Schwerpunkt 2 – Datenintegrität
@@ -276,13 +271,8 @@ Verschlüsselung at-rest; diese liegen in der Verantwortung des DB-Betriebs.
 **Testprotokoll (Konsolenausgabe `mvn test`):**
 
 ```text
-[INFO] Running ch.m450.gymtracker.integration.DataIntegrityIntegrationTest
-  [OK] T-201 UNIQUE:     zwei Uebungen mit gleichem Namen werden abgewiesen
-  [OK] T-202 NOT NULL:   Workout ohne Mitglied wird abgewiesen
-  [OK] T-203 NOT NULL/FK: Satz ohne Uebung wird abgewiesen
-  [OK] T-204 ROUND-TRIP: gespeicherte Werte werden unveraendert gelesen
-  [OK] T-205 CASCADE:    Loeschen hinterlaesst keine verwaisten Saetze
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.31 s
+[INFO] Running Schwerpunkt 2 – Datenintegrität (Integration)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.433 s -- in Schwerpunkt 2 – Datenintegrität (Integration)
 ```
 
 ### 5.3 Schwerpunkt 3 – Fehlerbehandlung
@@ -349,13 +339,13 @@ liegt beim IT-Security-Department.
 **Testprotokoll (Konsolenausgabe `mvn test`):**
 
 ```text
-[INFO] Running ch.m450.gymtracker.integration.ErrorHandlingIntegrationTest
-  [OK] T-301 unbekanntes Mitglied -> NoSuchElementException
-  [OK] T-302 unbekanntes Workout  -> NoSuchElementException
-  [OK] T-303 unbekannte Uebung    -> NoSuchElementException
-  [OK] T-304 doppeltes Workout    -> IllegalStateException
-  [OK] T-305 Workout loeschen (unbekannt) -> NoSuchElementException
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.22 s
+[INFO] Running Schwerpunkt 3 – Fehlerbehandlung (Integration)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.306 s -- in Schwerpunkt 3 – Fehlerbehandlung (Integration)
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
 [INFO] BUILD SUCCESS
 ```
 
